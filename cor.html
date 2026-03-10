@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Showroom Interactif</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #282C34;
+            transition: background 0.5s ease;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .car-card {
+            background: #222;
+            border: 2px solid #33fffc;
+            border-radius: 10px;
+            padding: 20px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .car-card:hover {
+            transform: scale(1.1);
+            background: #194b4f;
+        }
+
+        img { width: 200px; display: block; }
+    </style>
+</head>
+<body id="bg">
+
+    <h1 style="color: white; font-family: Arial;">Clique sur une voiture</h1>
+
+    <div class="container">
+        <div class="car-card" onclick="startEngine('porsche', '#194b4f')">
+            <img src="https://www.pngplay.com/wp-content/uploads/13/Porsche-911-GT3-RS-Transparent-File.png" alt="Porsche">
+        </div>
+        <div class="car-card" onclick="startEngine('ferrari', '#7e1010')">
+            <img src="https://www.pngplay.com/wp-content/uploads/13/Ferrari-812-Superfast-Transparent-Images.png" alt="Ferrari">
+        </div>
+    </div>
+
+    <audio id="porsche" src="https://www.soundjay.com/mechanical/sounds/car-accelerating-1.mp3"></audio>
+    <audio id="ferrari" src="https://www.soundjay.com/mechanical/sounds/car-revving-1.mp3"></audio>
+
+    <script>
+        function startEngine(id, color) {
+            // Change le fond
+            document.getElementById('bg').style.background = color;
+
+            // Arrête les autres sons
+            document.querySelectorAll('audio').forEach(a => {
+                a.pause();
+                a.currentTime = 0;
+            });
+
+            // Joue le son
+            const s = document.getElementById(id);
+            if(s) s.play().catch(e => console.log("L'utilisateur doit d'abord cliquer sur la page"));
+        }
+    </script>
+</body>
+</html>

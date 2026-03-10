@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Porsche 911 GT3 RS - Interactif</title>
+    <style>
+        body { 
+            margin: 0; 
+            height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            background: radial-gradient(circle, #282C34 0%, #000 100%);
+            overflow: hidden;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        canvas { display: block; }
+        .ui {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #33fffc;
+            pointer-events: none;
+        }
+        b { color: #33fffc; }
+    </style>
+</head>
+<body>
+
+    <div class="ui">
+        <b>PORSCHE 911 GT3 RS</b><br>
+        • Utilise la souris pour pivoter<br>
+        • Molette pour zoomer
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+        // 1. SCÈNE & CAMÉRA
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(4, 2, 5);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        document.body.appendChild(renderer.domElement);
+
+        // 2. LUMIÈRES (Style Studio)
+        const light1 = new THREE.DirectionalLight(0xffffff, 2);
+        light1.position.set(5, 5, 5);
+        scene.add(light1);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+
+        // 3. CONSTRUCTION DE LA PORSCHE (Modèle procédural)
+        const porsche = new THREE.Group();
+
+        // Carrosserie Basse
+        const base = new THREE.Mesh(
+            new THREE.BoxGeometry(4, 0.5, 2),
+            new THREE.MeshPhongMaterial({ color: 0x33fffc, shininess: 100 })
+        );
+        porsche.add(base);
+
+        // Habitacle (Toit courbé vers l'arrière)
+        const roof = new THREE.Mesh(
+            new THREE.BoxGeometry(2, 0.6, 1.6),
+            new THREE.MeshPhongMaterial({ color: 0x111111 })
+        );
+        roof.position.set(-0.3, 0.5, 0);
+        porsche.add(roof);
+
+        // Aileron GT3 RS (Imposant à l'arrière)
+        const wingSupport = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.5, 1.4), new THREE.MeshPhongMaterial({color: 0x000000}));
+        wingSupport.position.set(1.7, 0.3, 0);
+        porsche.add(wingSupport);
+
+        const wingBlade = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.05, 2), new THREE.MeshPhongMaterial({color: 0x33fffc}));
+        wingBlade.position.set(1.7, 0.6, 0);
+        porsche.add(wingBlade);
+
+        // Roues (Cylindres noirs)
+        const wheelGeom = new THREE.CylinderGeometry(0.4, 0.4, 0.3, 32);
+        const wheelMat = new THREE.MeshPhongMaterial({ color: 0x222222 });
+        const positions = [[-1.2, -0.3, 0.9], [1.2, -0.3, 0.9], [-1.2, -0.3, -0.9], [1.2, -0.3, -0.9]];
+        
+        positions.forEach(pos => {
+            const wheel = new THREE.Mesh(wheelGeom, wheelMat);
+            wheel.rotation.x = Math.PI / 2;
+            wheel.position.set(pos[0], pos[1], pos[2]);
+            porsche.add(wheel);
+        });
+
+        scene.add(porsche);
+
+        // 4. SOL (Grille néon)
+        const grid = new THREE.GridHelper(20, 20, 0x33fffc, 0x444444);
+        grid.position.y = -0.7;
+        scene.add(grid);
+
+        // 5. CONTRÔLES SOURIS
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true; // Inertie fluide
+
+        // 6. ANIMATION
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        // Ajustement si on redimensionne la fenêtre
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        animate();
+    </script>
+</body>
+</html>

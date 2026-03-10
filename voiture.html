@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Rotation Voiture 3D</title>
+    <style>
+        body { margin: 0; background-color: #111; overflow: hidden; }
+        canvas { display: block; }
+        .instructions {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            font-family: Arial, sans-serif;
+            background: rgba(0,0,0,0.5);
+            padding: 10px;
+            border-radius: 5px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="instructions">Cliquez et faites glisser pour faire pivoter la voiture</div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+        // 1. Scène et Caméra
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(3, 2, 5);
+
+        // 2. Rendu (Renderer)
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        // 3. Lumières
+        const light = new THREE.DirectionalLight(0xffffff, 1);
+        light.position.set(5, 5, 5);
+        scene.add(light);
+        scene.add(new THREE.AmbientLight(0x404040));
+
+        // 4. Création d'une "Voiture" simplifiée (Groupe d'objets)
+        const car = new THREE.Group();
+
+        // Corps de la voiture (un rectangle bleu)
+        const bodyGeom = new THREE.BoxGeometry(4, 1, 2);
+        const bodyMat = new THREE.MeshPhongMaterial({ color: 0x33fffc }); // Utilise votre couleur de navbar
+        const carBody = new THREE.Mesh(bodyGeom, bodyMat);
+        car.add(carBody);
+
+        // Toit
+        const roofGeom = new THREE.BoxGeometry(2, 0.8, 1.8);
+        const carRoof = new THREE.Mesh(roofGeom, bodyMat);
+        carRoof.position.y = 0.9;
+        car.add(carRoof);
+
+        // Roues
+        const wheelGeom = new THREE.CylinderGeometry(0.5, 0.5, 0.4, 32);
+        const wheelMat = new THREE.MeshPhongMaterial({ color: 0x222222 });
+        
+        const positions = [[-1.2, -0.5, 1], [1.2, -0.5, 1], [-1.2, -0.5, -1], [1.2, -0.5, -1]];
+        positions.forEach(pos => {
+            const wheel = new THREE.Mesh(wheelGeom, wheelMat);
+            wheel.rotation.x = Math.PI / 2;
+            wheel.position.set(pos[0], pos[1], pos[2]);
+            car.add(wheel);
+        });
+
+        scene.add(car);
+
+        // 5. Contrôles de la souris
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true; // Effet d'inertie fluide
+
+        // 6. Animation
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update(); // Nécessaire pour le damping
+            renderer.render(scene, camera);
+        }
+
+        // Gestion du redimensionnement de la fenêtre
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        animate();
+    </script>
+</body>
+</html>

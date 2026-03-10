@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="publication-1.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Instagram Post</title>
+</head>
+<body>
+    <article class="instagram-post">
+        <header class="post-header">
+            <div class="user-info">
+                <img src="usman-yousaf-yIOViGQmjJ4-unsplash.jpg" alt="Avatar" class="avatar">
+                <span class="username">Usman Yousaf</span>
+            </div>
+        </header>
+
+        <div class="post-image">
+            <img src="maarten-van-den-heuvel-Siuwr3uCir0-unsplash.jpg" alt="Post content">
+        </div>
+
+        <footer class="post-footer">
+            <div class="actions">
+                <div class="left-actions">
+                    <div class="like">
+                        <i class="fa-regular fa-heart" id="like-icon"></i>
+                        <span class="number">0</span>
+                    </div>
+                    <div class="comment-icon-box">
+                        <i class="fa-regular fa-comment"></i>
+                        <span class="number_com">2</span>
+                    </div>
+                    <div class="share">
+                        <i class="fa-solid fa-retweet"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="caption">
+                <span class="username">Usman Yousaf</span>
+                Some vacances 👌😊 #code #webdesign
+            </div>
+
+            <button class="show-comments-btn" id="toggle-btn">
+                Afficher les commentaires
+            </button>
+
+            <div class="comments-section" id="comments-area">
+                <div class="comment">
+                    <div class="comment-avatar"></div>
+                    <div class="comment-text">
+                        <strong>alice_dsl</strong> Trop beau ce moment 😍
+                    </div>
+                </div>
+                <div class="comment">
+                    <div class="comment-avatar"></div>
+                    <div class="comment-text">
+                        <strong>maxime_75</strong> J'y étais aussi 🔥
+                    </div>
+                </div>
+            </div>
+
+            <div class="add-comment">
+                <input type="text" placeholder="Ajoute un commentaire..." id="commentInput">
+                <button id="publishBtn" disabled>Publier</button>
+            </div>
+        </footer>
+    </article>
+    <script src="publication-1.js"></script>
+</body>
+</html>

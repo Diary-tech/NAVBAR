@@ -1,0 +1,11 @@
+header{
+    background-color: black;
+    display: flex;
+    justify-content: center;
+}
+img{
+    size-adjust: 50px;
+    height: 50px;
+    width: auto;
+}
+main{display: flex;flex-direction: column;justify-content: center;align-items: center;}
