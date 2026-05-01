@@ -1,0 +1,10 @@
+.carre{
+    width: 300px;
+    height: 700px;
+}
+
+.rond{
+    width: 100px;
+    height: auto;
+    border-radius: 50%;
+}
